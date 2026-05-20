@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>小狗寻猫记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell" aria-live="polite">
+    <section id="introScreen" class="screen intro-screen">
+      <div class="pixel-sidebar left" aria-hidden="true">
+        <span class="sidebar-pixel side-home"></span>
+        <span class="sidebar-pixel side-mail"></span>
+        <span class="sidebar-pixel side-search"></span>
+        <span class="sidebar-pixel side-flower"></span>
+      </div>
+      <div class="pixel-sidebar right" aria-hidden="true">
+        <span class="sidebar-pixel side-star"></span>
+        <span class="sidebar-pixel side-map"></span>
+        <span class="sidebar-pixel side-clover"></span>
+        <span class="sidebar-pixel side-sun"></span>
+      </div>
+      <div class="sparkles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="intro-copy">
+        <div class="window-bar" aria-hidden="true">
+          <i></i>
+          <b></b>
+          <em><span class="mini-window-icon mini-back"></span></em>
+          <em><span class="mini-window-icon mini-close"></span></em>
+        </div>
+        <h1>小狗寻猫记</h1>
+        <div class="letter-block">
+          <p>今天是 520。</p>
+          <p>小狗在门口发现了一张小纸条。</p>
+          <p>纸条上写着：</p>
+          <p>“我没有特意准备什么。<br>只是刚好在地图里藏了一点东西。</p>
+          <p>如果你能找到我，<br>就都给你。”</p>
+          <p>——一只路过的小猫</p>
+        </div>
+        <button id="startBtn" class="primary-btn">开始寻猫</button>
+        <details class="photo-prep">
+          <summary>准备掉落照片</summary>
+          <p>可以先在这里选择照片预览。要让对象打开链接也能看到，请生成照片包并把它和网页一起部署。</p>
+          <label class="file-picker">
+            选择照片
+            <input id="photoInput" type="file" accept="image/*" multiple>
+          </label>
+          <button id="downloadPhotosBtn" class="secondary-action" type="button">生成照片包</button>
+          <div id="photoPrepStatus" class="photo-status">还没有选择照片。</div>
+        </details>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <header class="game-hud">
+        <div>
+          <p id="levelLabel" class="hud-label">小狗寻猫记</p>
+          <strong id="progressLabel">寻猫进度：0 / 4</strong>
+        </div>
+        <div class="progress-track" aria-label="寻猫进度">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </header>
+
+      <div id="map" class="rpg-map" role="application" aria-label="小狗寻猫地图">
+        <div class="map-toolbar" aria-hidden="true">
+          <span class="toolbar-pixel tool-box"></span>
+          <span class="toolbar-pixel tool-left"></span>
+          <span class="toolbar-pixel tool-book"></span>
+          <span class="toolbar-pixel tool-dot"></span>
+          <span class="toolbar-pixel tool-info"></span>
+          <span class="toolbar-pixel tool-menu"></span>
+        </div>
+        <div class="map-grid" aria-hidden="true"></div>
+        <div class="pixel-cloud cloud-a" aria-hidden="true"></div>
+        <div class="pixel-cloud cloud-b" aria-hidden="true"></div>
+        <div class="pixel-house" aria-hidden="true">
+          <span></span>
+        </div>
+        <div class="pixel-flower flower-a" aria-hidden="true"></div>
+        <div class="pixel-flower flower-b" aria-hidden="true"></div>
+        <div class="pixel-flower flower-c" aria-hidden="true"></div>
+        <div class="terrain pond" aria-hidden="true"></div>
+        <div class="terrain garden garden-one" aria-hidden="true"></div>
+        <div class="terrain garden garden-two" aria-hidden="true"></div>
+        <div class="terrain path" aria-hidden="true"></div>
+        <button id="analysisEgg" class="hidden-egg" type="button">我要分析一下</button>
+        <div id="levelLayer" class="level-layer"></div>
+        <div id="dog" class="dog" aria-label="小狗"><span data-sprite="dog"></span></div>
+      </div>
+
+      <div class="mobile-controls" aria-label="移动方向键">
+        <button class="dpad-btn up" data-dir="up" aria-label="向上"><span class="pixel-arrow arrow-up"></span></button>
+        <button class="dpad-btn left" data-dir="left" aria-label="向左"><span class="pixel-arrow arrow-left"></span></button>
+        <button class="dpad-btn center" disabled aria-hidden="true"><span data-sprite="paw"></span></button>
+        <button class="dpad-btn right" data-dir="right" aria-label="向右"><span class="pixel-arrow arrow-right"></span></button>
+        <button class="dpad-btn down" data-dir="down" aria-label="向下"><span class="pixel-arrow arrow-down"></span></button>
+      </div>
+    </section>
+
+    <section id="photoScreen" class="screen photo-screen hidden">
+      <div class="photo-drop-panel">
+        <p class="kicker">掉落照片小礼物</p>
+        <h2>接住回忆</h2>
+        <p class="drop-copy">小鱼干、小星星、小爱心和小月亮会从屏幕上掉下来。点击它们，就会弹出一张照片。</p>
+        <div id="photoDropStage" class="photo-drop-stage" aria-label="掉落照片区域"></div>
+        <button id="finishPhotoBtn" class="primary-btn" type="button">看完回忆，去找小猫</button>
+      </div>
+    </section>
+
+    <section id="endingScreen" class="screen ending-screen hidden">
+      <div class="ending-panel">
+        <p id="endingKicker" class="kicker">给小狗的最终奖励</p>
+        <h2 id="endingTitle">小猫的答案</h2>
+        <div id="endingPageCount" class="ending-page-count">1 / 1</div>
+        <div id="typewriter" class="typewriter"></div>
+        <div class="ending-nav">
+          <button id="endingPrevBtn" class="secondary-action" type="button">上一页</button>
+          <button id="endingNextBtn" class="primary-btn" type="button">下一页</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div id="modalIcon" class="modal-icon"></div>
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="photos.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
